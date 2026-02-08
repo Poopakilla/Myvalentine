@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saint-Valentin 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: #ffe6f0;
+    overflow: hidden;
+    display: flex;
+    justify-content: flex-start; /* remonter le texte */
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    color: #ff1a75;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-top: 50px; /* remonte le texte */
+    margin-bottom: 0.5em;
+  }
+
+  p {
+    font-size: 1.5em;
+    margin-bottom: 2em;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.5s;
+  }
+
+  .buttons {
+    position: relative;
+    z-index: 1;
+  }
+
+  button {
+    font-size: 1.2em;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: #ff4da6;
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #noBtn {
+    position: absolute;
+  }
+
+  #message {
+    display: none;
+    font-size: 1.3em;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    z-index: 1;
+  }
+
+  .heart {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<h1>💖</h1>
+<p>J’ai une question très importante… 🥰<br>
+Veux-tu être ma partenaire pour célébrer la Saint-Valentin cette année ?</p>
+
+<div class="buttons">
+  <button id="yesBtn">Oui</button>
+  <button id="noBtn">Non</button>
+</div>
+
+<div id="message">
+  Un brunch romantique à la date de ton choix ❤️
+</div>
+
+<script>
+const colors = ['#ff1a75','#ff4da6','#ff66b2','#ff99cc','#ffb3d9'];
+
+// Cœurs tombants et quelques cœurs qui suivent la souris
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = '❤️';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (12 + Math.random() * 35) + 'px';
+  heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+  const duration = 5 + Math.random() * 6; // 5 à 11 secondes
+  heart.style.animationDuration = duration + 's';
+  heart.style.opacity = Math.random() * 0.7 + 0.3;
+  document.body.appendChild(heart);
+
+  // Cœurs qui suivent légèrement la souris
+  heart.followMouse = Math.random() < 0.2; // 20% des cœurs
+  setTimeout(() => heart.remove(), duration * 1000);
+}
+
+setInterval(createHeart, 300);
+
+// Bouger certains cœurs vers la souris légèrement
+document.addEventListener('mousemove', (e) => {
+  document.querySelectorAll('.heart').forEach(heart => {
+    if (heart.followMouse) {
+      const rect = heart.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) * 0.02;
+      const dy = (e.clientY - rect.top) * 0.02;
+      heart.style.transform = `translate(${dx}px, ${dy}px)`;
+    }
+  });
+});
+
+// Bouton "Non" qui fuit dès qu’on s’approche
+const noBtn = document.getElementById('noBtn');
+const offset = 80; // distance pour déclencher le mouvement
+
+document.addEventListener('mousemove', (e) => {
+  const rect = noBtn.getBoundingClientRect();
+  const btnX = rect.left + rect.width / 2;
+  const btnY = rect.top + rect.height / 2;
+  const dist = Math.hypot(e.clientX - btnX, e.clientY - btnY);
+
+  if (dist < offset) {
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+  }
+});
+
+// Bouton "Oui" affiche le message romantique
+const yesBtn = document.getElementById('yesBtn');
+yesBtn.addEventListener('click', () => {
+  document.getElementById('message').style.display = 'block';
+});
+</script>
+
+</body>
+</html>
